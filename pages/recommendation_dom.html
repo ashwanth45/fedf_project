@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Recommendation Demo - Ultimate Movieverse</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <meta name="description" content="Experience Ultimate Movieverse's AI-powered recommendation engine with live demo, algorithm transparency, and personalized Tollywood suggestions">
+  
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fultimatem8285back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-cinema-dark text-cinema-primary">
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-cinema-dark/90 backdrop-blur-cinema border-b border-cinema-subtle">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="homepage.html" class="flex items-center space-x-2">
+                        <svg class="w-8 h-8 text-cinema-accent" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/>
+                        </svg>
+                        <span class="font-cinzel text-xl font-bold">Ultimate Movieverse</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="homepage.html" class="text-cinema-secondary hover:text-cinema-primary px-3 py-2 rounded-md text-sm font-medium transition-cinema">Home</a>
+                        <a href="movie_search.html" class="text-cinema-secondary hover:text-cinema-primary px-3 py-2 rounded-md text-sm font-medium transition-cinema">Search</a>
+                        <a href="climax_explorer.html" class="text-cinema-secondary hover:text-cinema-primary px-3 py-2 rounded-md text-sm font-medium transition-cinema">Climax Explorer</a>
+                        <a href="recommendation_demo.html" class="text-cinema-accent px-3 py-2 rounded-md text-sm font-medium">Demo</a>
+                        <a href="featured_movie.html" class="text-cinema-secondary hover:text-cinema-primary px-3 py-2 rounded-md text-sm font-medium transition-cinema">Featured</a>
+                        <a href="about.html" class="text-cinema-secondary hover:text-cinema-primary px-3 py-2 rounded-md text-sm font-medium transition-cinema">About</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button type="button" class="text-cinema-secondary hover:text-cinema-primary p-2" onclick="toggleMobileMenu()">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cinema-surface border-t border-cinema-subtle">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="homepage.html" class="text-cinema-secondary hover:text-cinema-primary block px-3 py-2 rounded-md text-base font-medium transition-cinema">Home</a>
+                <a href="movie_search.html" class="text-cinema-secondary hover:text-cinema-primary block px-3 py-2 rounded-md text-base font-medium transition-cinema">Search</a>
+                <a href="climax_explorer.html" class="text-cinema-secondary hover:text-cinema-primary block px-3 py-2 rounded-md text-base font-medium transition-cinema">Climax Explorer</a>
+                <a href="recommendation_demo.html" class="text-cinema-accent block px-3 py-2 rounded-md text-base font-medium">Demo</a>
+                <a href="featured_movie.html" class="text-cinema-secondary hover:text-cinema-primary block px-3 py-2 rounded-md text-base font-medium transition-cinema">Featured</a>
+                <a href="about.html" class="text-cinema-secondary hover:text-cinema-primary block px-3 py-2 rounded-md text-base font-medium transition-cinema">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-24 pb-16 bg-gradient-to-br from-cinema-dark via-cinema-primary to-cinema-surface">
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1719650592946-55163c4994cb" 
+                 alt="AI neural network visualization with glowing nodes representing machine learning algorithms" 
+                 class="w-full h-full object-cover"
+                 onerror="this.src='https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;">
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-8">
+                <div class="inline-flex items-center px-4 py-2 bg-cinema-accent/20 rounded-full text-cinema-accent text-sm font-medium mb-4">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                    Live AI Demo
+                </div>
+                <h1 class="font-playfair text-4xl md:text-6xl font-bold mb-6">
+                    Experience Our 
+                    <span class="text-cinema-accent">AI Engine</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-cinema-secondary mb-8 max-w-3xl mx-auto">
+                    Discover how our machine learning model transforms your movie preferences into personalized Tollywood recommendations
+                </p>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-cinema-accent mb-2">94.7%</div>
+                    <div class="text-cinema-secondary">Accuracy Rate</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-cinema-accent mb-2">2,500+</div>
+                    <div class="text-cinema-secondary">Movies Analyzed</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-cinema-accent mb-2">15ms</div>
+                    <div class="text-cinema-secondary">Response Time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo Section -->
+    <section class="py-20 bg-cinema-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Demo Input Panel -->
+                <div class="space-y-8">
+                    <div class="text-center lg:text-left">
+                        <h2 class="font-playfair text-3xl font-bold mb-4">Try Our Recommendation Engine</h2>
+                        <p class="text-cinema-secondary text-lg">Tell us about your favorite movies, and we'll suggest Tollywood films you'll love</p>
+                    </div>
+                    
+                    <!-- Input Form -->
+                    <div class="card-cinema p-8">
+                        <form id="recommendation-form" class="space-y-6">
+                            <div>
+                                <label for="favorite-movies" class="block text-sm font-medium mb-2">Your Favorite Movies</label>
+                                <textarea id="favorite-movies" 
+                                         class="input-cinema w-full h-32 resize-none" 
+                                         placeholder="e.g., 3 Idiots, Dangal, Zindagi Na Milegi Dobara, Queen..."
+                                         required></textarea>
+                                <p class="text-xs text-cinema-secondary mt-2">Enter 3-5 movies you love (any language)</p>
+                            </div>
+                            
+                            <div>
+                                <label for="preferred-genres" class="block text-sm font-medium mb-2">Preferred Genres</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" value="romance" class="mr-2 text-cinema-accent">
+                                        <span class="text-sm">Romance</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" value="action" class="mr-2 text-cinema-accent">
+                                        <span class="text-sm">Action</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" value="drama" class="mr-2 text-cinema-accent">
+                                        <span class="text-sm">Drama</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" value="comedy" class="mr-2 text-cinema-accent">
+                                        <span class="text-sm">Comedy</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" value="thriller" class="mr-2 text-cinema-accent">
+                                        <span class="text-sm">Thriller</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" value="family" class="mr-2 text-cinema-accent">
+                                        <span class="text-sm">Family</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="mood-preference" class="block text-sm font-medium mb-2">Current Mood</label>
+                                <select id="mood-preference" class="input-cinema w-full">
+                                    <option value="">Select your mood...</option>
+                                    <option value="happy">Happy & Uplifting</option>
+                                    <option value="intense">Intense & Thrilling</option>
+                                    <option value="emotional">Deep & Emotional</option>
+                                    <option value="light">Light & Fun</option>
+                                    <option value="inspiring">Inspiring & Motivational</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary w-full py-4 text-lg font-semibold rounded-lg transition-cinema hover:scale-105" id="get-recommendations">
+                                <span class="flex items-center justify-center">
+                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                    </svg>
+                                    Get My Recommendations
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Results Panel -->
+                <div class="space-y-8">
+                    <div class="text-center lg:text-left">
+                        <h3 class="font-playfair text-2xl font-bold mb-4">Your Personalized Tollywood Suggestions</h3>
+                        <p class="text-cinema-secondary">AI-powered recommendations with cultural context</p>
+                    </div>
+                    
+                    <!-- Loading State -->
+                    <div id="loading-state" class="hidden card-cinema p-8 text-center">
+                        <div class="animate-spin w-12 h-12 border-4 border-cinema-accent border-t-transparent rounded-full mx-auto mb-4"></div>
+                        <p class="text-cinema-secondary">Analyzing your preferences...</p>
+                    </div>
+                    
+                    <!-- Results Container -->
+                    <div id="recommendations-container" class="space-y-6">
+                        <!-- Default State -->
+                        <div id="default-state" class="card-cinema p-8 text-center">
+                            <div class="w-20 h-20 bg-cinema-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-10 h-10 text-cinema-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h4 class="font-playfair text-xl font-semibold mb-2">Ready to Discover</h4>
+                            <p class="text-cinema-secondary">Fill out the form to get your personalized Tollywood recommendations</p>
+                        </div>
+                        
+                        <!-- Sample Results (Hidden by default) -->
+                        <div id="results-list" class="hidden space-y-4">
+                            <!-- Recommendation cards will be inserted here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Retry Button -->
+                    <button id="retry-button" class="hidden btn-secondary w-full py-3 rounded-lg font-medium transition-cinema hover:scale-105">
+                        <span class="flex items-center justify-center">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            Try Different Preferences
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Algorithm Transparency Section -->
+    <section class="py-20 bg-cinema-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold mb-4">
+                    How Our AI Works
+                </h2>
+                <p class="text-xl text-cinema-secondary max-w-3xl mx-auto">
+                    Transparency in our recommendation methodology and machine learning approach
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="card-cinema p-8 text-center">
+                    <div class="w-16 h-16 bg-cinema-accent/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-cinema-accent">1</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold mb-4">Input Analysis</h3>
+                    <p class="text-cinema-secondary mb-4">Our NLP model processes your favorite movies, extracting genre preferences, emotional themes, and narrative patterns.</p>
+                    <div class="text-xs text-cinema-accent">Vector Embeddings • Sentiment Analysis</div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="card-cinema p-8 text-center">
+                    <div class="w-16 h-16 bg-cinema-accent/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-cinema-accent">2</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold mb-4">Cultural Mapping</h3>
+                    <p class="text-cinema-secondary mb-4">Cross-cultural similarity algorithms map your preferences to Tollywood's unique storytelling traditions and themes.</p>
+                    <div class="text-xs text-cinema-accent">Collaborative Filtering • Cultural Context</div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="card-cinema p-8 text-center">
+                    <div class="w-16 h-16 bg-cinema-accent/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-cinema-accent">3</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-semibold mb-4">Personalized Ranking</h3>
+                    <p class="text-cinema-secondary mb-4">Machine learning models rank Tollywood films based on compatibility scores and confidence intervals.</p>
+                    <div class="text-xs text-cinema-accent">Neural Networks • Confidence Scoring</div>
+                </div>
+            </div>
+            
+            <!-- Technical Details -->
+            <div class="mt-16 card-cinema p-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="font-playfair text-2xl font-bold mb-6">Technical Architecture</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-cinema-accent rounded-full mt-2 flex-shrink-0"></div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Deep Learning Model</h4>
+                                    <p class="text-cinema-secondary text-sm">TensorFlow-based neural network trained on 2,500+ Tollywood films with cultural metadata</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-cinema-accent rounded-full mt-2 flex-shrink-0"></div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Feature Engineering</h4>
+                                    <p class="text-cinema-secondary text-sm">Multi-dimensional feature vectors including genre, emotion, narrative structure, and cultural themes</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-cinema-accent rounded-full mt-2 flex-shrink-0"></div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Validation Framework</h4>
+                                    <p class="text-cinema-secondary text-sm">Cross-validation with user feedback loops and A/B testing for continuous improvement</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Accuracy Metrics -->
+                    <div class="space-y-6">
+                        <h4 class="font-playfair text-xl font-semibold">Performance Metrics</h4>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm">Recommendation Accuracy</span>
+                                    <span class="text-sm font-semibold">94.7%</span>
+                                </div>
+                                <div class="w-full bg-cinema-surface rounded-full h-2">
+                                    <div class="bg-cinema-accent h-2 rounded-full" style="width: 94.7%"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm">Cultural Context Match</span>
+                                    <span class="text-sm font-semibold">91.2%</span>
+                                </div>
+                                <div class="w-full bg-cinema-surface rounded-full h-2">
+                                    <div class="bg-cinema-accent h-2 rounded-full" style="width: 91.2%"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm">User Satisfaction</span>
+                                    <span class="text-sm font-semibold">96.3%</span>
+                                </div>
+                                <div class="w-full bg-cinema-surface rounded-full h-2">
+                                    <div class="bg-cinema-accent h-2 rounded-full" style="width: 96.3%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Feedback Section -->
+    <section class="py-20 bg-cinema-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold mb-4">
+                    Help Us Improve
+                </h2>
+                <p class="text-xl text-cinema-secondary">
+                    Your feedback helps train our AI to provide better recommendations
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Feedback Form -->
+                <div class="card-cinema p-8">
+                    <h3 class="font-playfair text-2xl font-semibold mb-6">Rate Our Recommendations</h3>
+                    <form id="feedback-form" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">How accurate were our suggestions?</label>
+                            <div class="flex space-x-2">
+                                <button type="button" class="rating-star w-8 h-8 text-cinema-secondary hover:text-cinema-accent transition-cinema" data-rating="1">
+                                    <svg fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                                    </svg>
+                                </button>
+                                <button type="button" class="rating-star w-8 h-8 text-cinema-secondary hover:text-cinema-accent transition-cinema" data-rating="2">
+                                    <svg fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                                    </svg>
+                                </button>
+                                <button type="button" class="rating-star w-8 h-8 text-cinema-secondary hover:text-cinema-accent transition-cinema" data-rating="3">
+                                    <svg fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                                    </svg>
+                                </button>
+                                <button type="button" class="rating-star w-8 h-8 text-cinema-secondary hover:text-cinema-accent transition-cinema" data-rating="4">
+                                    <svg fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                                    </svg>
+                                </button>
+                                <button type="button" class="rating-star w-8 h-8 text-cinema-secondary hover:text-cinema-accent transition-cinema" data-rating="5">
+                                    <svg fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="feedback-text" class="block text-sm font-medium mb-2">Additional Comments</label>
+                            <textarea id="feedback-text" 
+                                     class="input-cinema w-full h-24 resize-none" 
+                                     placeholder="Tell us what worked well or how we can improve..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-full py-3 rounded-lg font-medium transition-cinema hover:scale-105">
+                            Submit Feedback
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Community Stats -->
+                <div class="space-y-8">
+                    <div class="card-cinema p-8">
+                        <h3 class="font-playfair text-2xl font-semibold mb-6">Community Impact</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center justify-between">
+                                <span class="text-cinema-secondary">Total Feedback Received</span>
+                                <span class="text-2xl font-bold text-cinema-accent">1,247</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-cinema-secondary">Average Rating</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-2xl font-bold text-cinema-accent">4.6</span>
+                                    <div class="flex space-x-1">
+                                        <svg class="w-4 h-4 text-cinema-accent" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                                        </svg>
+                                        <svg class="w-4 h-4 text-cinema-accent" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                                        </svg>
+                                        <svg class="w-4 h-4 text-cinema-accent" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                                        </svg>
+                                        <svg class="w-4 h-4 text-cinema-accent" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                                        </svg>
+                                        <svg class="w-4 h-4 text-cinema-secondary" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-cinema-secondary">Model Improvements</span>
+                                <span class="text-2xl font-bold text-cinema-accent">23</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Testimonial -->
+                    <div class="card-cinema p-8">
+                        <div class="flex items-start space-x-4">
+                            <img src="https://images.unsplash.com/photo-1703763876626-3a9cbb5e3390" 
+                                 alt="Satisfied user Rajesh Kumar smiling while using the recommendation system" 
+                                 class="w-12 h-12 rounded-full object-cover"
+                                 onerror="this.src='https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&dpr=1'; this.onerror=null;">
+                            <div>
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <h4 class="font-semibold">Rajesh Kumar</h4>
+                                    <div class="flex space-x-1">
+                                        <svg class="w-4 h-4 text-cinema-accent" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                                        </svg>
+                                        <svg class="w-4 h-4 text-cinema-accent" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                                        </svg>
+                                        <svg class="w-4 h-4 text-cinema-accent" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                                        </svg>
+                                        <svg class="w-4 h-4 text-cinema-accent" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                                        </svg>
+                                        <svg class="w-4 h-4 text-cinema-accent" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <p class="text-cinema-secondary text-sm">"The AI perfectly understood my love for emotional dramas and suggested 'Mahanati' - it was exactly what I was looking for!"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-cinema-primary border-t border-cinema-subtle py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <svg class="w-8 h-8 text-cinema-accent" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/>
+                        </svg>
+                        <span class="font-cinzel text-xl font-bold">Ultimate Movieverse</span>
+                    </div>
+                    <p class="text-cinema-secondary mb-4 max-w-md">
+                        Your gateway to Tollywood cinema discovery through emotion-based recommendations and cultural storytelling.
+                    </p>
+                    <p class="text-sm text-cinema-secondary">
+                        © 2025 Ultimate Movieverse. All Rights Reserved.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Explore</h4>
+                    <ul class="space-y-2">
+                        <li><a href="movie_search.html" class="text-cinema-secondary hover:text-cinema-primary transition-cinema">Movie Search</a></li>
+                        <li><a href="climax_explorer.html" class="text-cinema-secondary hover:text-cinema-primary transition-cinema">Climax Explorer</a></li>
+                        <li><a href="recommendation_demo.html" class="text-cinema-secondary hover:text-cinema-primary transition-cinema">AI Demo</a></li>
+                        <li><a href="featured_movie.html" class="text-cinema-secondary hover:text-cinema-primary transition-cinema">Featured Movies</a></li>
+                    </ul>
+                </div>
+                
+                <!-- About -->
+                <div>
+                    <h4 class="font-semibold mb-4">About</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-cinema-secondary hover:text-cinema-primary transition-cinema">Our Story</a></li>
+                        <li><a href="about.html" class="text-cinema-secondary hover:text-cinema-primary transition-cinema">Technology</a></li>
+                        <li><a href="about.html" class="text-cinema-secondary hover:text-cinema-primary transition-cinema">Team</a></li>
+                        <li><a href="javascript:void(0)" class="text-cinema-secondary hover:text-cinema-primary transition-cinema">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample recommendation data
+        const sampleRecommendations = [
+            {
+                title: "Mahanati",
+                year: "2018",
+                genre: "Biography, Drama",
+                confidence: 96,
+                poster: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?q=80&w=400&auto=format&fit=crop",
+                reason: "Based on your love for biographical dramas and strong female protagonists",
+                culturalContext: "Celebrates the golden age of Telugu cinema through Savitri's life story"
+            },
+            {
+                title: "Arjun Reddy",
+                year: "2017",
+                genre: "Romance, Drama",
+                confidence: 94,
+                poster: "https://images.unsplash.com/photo-1489599735734-79b4212ccb90?q=80&w=400&auto=format&fit=crop",
+                reason: "Matches your preference for intense emotional narratives",
+                culturalContext: "Raw portrayal of modern relationships in contemporary Telugu society"
+            },
+            {
+                title: "Baahubali 2",
+                year: "2017",
+                genre: "Action, Drama",
+                confidence: 92,
+                poster: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=400&auto=format&fit=crop",
+                reason: "Epic storytelling aligns with your taste for grand narratives",
+                culturalContext: "Showcases Telugu cinema's capability for world-class epic filmmaking"
+            },
+            {
+                title: "C/o Kancharapalem",
+                year: "2018",
+                genre: "Drama, Romance",
+                confidence: 89,
+                poster: "https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?q=80&w=400&auto=format&fit=crop",
+                reason: "Slice-of-life storytelling matches your preference for realistic narratives",
+                culturalContext: "Authentic portrayal of middle-class life in coastal Andhra Pradesh"
+            }
+        ];
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Recommendation form handler
+        document.getElementById('recommendation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const favoriteMovies = document.getElementById('favorite-movies').value;
+            const selectedGenres = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+            const mood = document.getElementById('mood-preference').value;
+            
+            if (!favoriteMovies.trim()) {
+                alert('Please enter at least one favorite movie');
+                return;
+            }
+            
+            showLoadingState();
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                showRecommendations();
+            }, 2000);
+        });
+
+        function showLoadingState() {
+            document.getElementById('default-state').classList.add('hidden');
+            document.getElementById('results-list').classList.add('hidden');
+            document.getElementById('loading-state').classList.remove('hidden');
+            document.getElementById('retry-button').classList.add('hidden');
+        }
+
+        function showRecommendations() {
+            document.getElementById('loading-state').classList.add('hidden');
+            document.getElementById('results-list').classList.remove('hidden');
+            document.getElementById('retry-button').classList.remove('hidden');
+            
+            const resultsContainer = document.getElementById('results-list');
+            resultsContainer.innerHTML = '';
+            
+            sampleRecommendations.forEach((movie, index) => {
+                const movieCard = createMovieCard(movie, index);
+                resultsContainer.appendChild(movieCard);
+            });
+        }
+
+        function createMovieCard(movie, index) {
+            const card = document.createElement('div');
+            card.className = 'card-cinema p-6 opacity-0 transform translate-y-4';
+            card.innerHTML = `
+                <div class="flex space-x-4">
+                    <div class="flex-shrink-0">
+                        <img src="${movie.poster}" 
+                             alt="${movie.title} movie poster featuring dramatic cinematography" 
+                             class="w-20 h-28 object-cover rounded-md"
+                             onerror="this.src='https://images.pexels.com/photos/7991579/pexels-photo-7991579.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=1'; this.onerror=null;">
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-start justify-between mb-2">
+                            <div>
+                                <h4 class="font-playfair text-lg font-semibold">${movie.title}</h4>
+                                <p class="text-cinema-secondary text-sm">${movie.year} • ${movie.genre}</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="text-right">
+                                    <div class="text-sm font-semibold text-cinema-accent">${movie.confidence}% Match</div>
+                                    <div class="w-16 bg-cinema-surface rounded-full h-1">
+                                        <div class="bg-cinema-accent h-1 rounded-full" style="width: ${movie.confidence}%"></div>
+                                    </div>
+                                </div>
+                                <button class="info-tooltip p-1 text-cinema-secondary hover:text-cinema-accent transition-cinema" 
+                                        data-tooltip="Algorithm confidence based on your preferences">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-cinema-secondary text-sm mb-2">${movie.reason}</p>
+                        <div class="bg-cinema-accent/10 rounded-md p-3">
+                            <div class="flex items-start space-x-2">
+                                <svg class="w-4 h-4 text-cinema-accent mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                                <p class="text-xs text-cinema-secondary">${movie.culturalContext}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Animate card appearance
+            setTimeout(() => {
+                card.classList.remove('opacity-0', 'translate-y-4');
+                card.classList.add('transition-cinematic');
+            }, index * 200);
+            
+            return card;
+        }
+
+        // Retry functionality
+        document.getElementById('retry-button').addEventListener('click', function() {
+            document.getElementById('results-list').classList.add('hidden');
+            document.getElementById('default-state').classList.remove('hidden');
+            document.getElementById('retry-button').classList.add('hidden');
+            
+            // Clear form
+            document.getElementById('recommendation-form').reset();
+            
+            // Scroll to form
+            document.getElementById('recommendation-form').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Rating system for feedback
+        let selectedRating = 0;
+        document.querySelectorAll('.rating-star').forEach(star => {
+            star.addEventListener('click', function() {
+                selectedRating = parseInt(this.dataset.rating);
+                updateStarDisplay();
+            });
+            
+            star.addEventListener('mouseenter', function() {
+                const rating = parseInt(this.dataset.rating);
+                highlightStars(rating);
+            });
+        });
+
+        document.querySelector('.rating-star').parentElement.addEventListener('mouseleave', function() {
+            updateStarDisplay();
+        });
+
+        function highlightStars(rating) {
+            document.querySelectorAll('.rating-star').forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.remove('text-cinema-secondary');
+                    star.classList.add('text-cinema-accent');
+                } else {
+                    star.classList.remove('text-cinema-accent');
+                    star.classList.add('text-cinema-secondary');
+                }
+            });
+        }
+
+        function updateStarDisplay() {
+            highlightStars(selectedRating);
+        }
+
+        // Feedback form handler
+        document.getElementById('feedback-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (selectedRating === 0) {
+                alert('Please select a rating');
+                return;
+            }
+            
+            // Simulate feedback submission
+            const button = this.querySelector('button[type="submit"]');
+            const originalText = button.innerHTML;
+            button.innerHTML = 'Submitting...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.innerHTML = 'Thank You!';
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                    this.reset();
+                    selectedRating = 0;
+                    updateStarDisplay();
+                }, 2000);
+            }, 1000);
+        });
+
+        // Tooltip functionality
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.info-tooltip')) {
+                const tooltip = e.target.closest('.info-tooltip');
+                const message = tooltip.dataset.tooltip;
+                
+                // Create temporary tooltip
+                const tooltipEl = document.createElement('div');
+                tooltipEl.className = 'absolute bg-cinema-surface text-cinema-primary text-xs p-2 rounded-md shadow-cinema-card z-50 max-w-xs';
+                tooltipEl.textContent = message;
+                tooltipEl.style.top = tooltip.offsetTop - 40 + 'px';
+                tooltipEl.style.left = tooltip.offsetLeft + 'px';
+                
+                tooltip.parentElement.appendChild(tooltipEl);
+                
+                setTimeout(() => {
+                    tooltipEl.remove();
+                }, 3000);
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form validation enhancements
+        document.getElementById('favorite-movies').addEventListener('input', function() {
+            const value = this.value.trim();
+            const movieCount = value.split(',').filter(movie => movie.trim().length > 0).length;
+            
+            if (movieCount >= 3) {
+                this.classList.remove('border-cinema-subtle');
+                this.classList.add('border-success');
+            } else {
+                this.classList.remove('border-success');
+                this.classList.add('border-cinema-subtle');
+            }
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary Colors */
+  --color-primary: #1a1a1a; /* Cinema black foundation */
+  --color-secondary: #2d2d2d; /* Interface depth */
+  --color-accent: #ff6b35; /* Tollywood energy */
+  
+  /* Background Colors */
+  --color-background: #0f0f0f; /* Theater darkness */
+  --color-surface: #252525; /* Card backgrounds */
+  
+  /* Text Colors */
+  --color-text-primary: #ffffff; /* Primary text */
+  --color-text-secondary: #b3b3b3; /* Secondary text */
+  
+  /* Status Colors */
+  --color-success: #4caf50; /* Success feedback - green-500 */
+  --color-warning: #ff9800; /* Warning alerts - orange-500 */
+  --color-error: #f44336; /* Error indication - red-500 */
+  
+  /* Border Colors */
+  --color-border-subtle: rgba(255, 255, 255, 0.1); /* Subtle borders */
+  
+  /* Shadow Values */
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.3); /* Card elevation */
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.2); /* Subtle elevation */
+  
+  /* Animation Timing */
+  --transition-fast: 300ms ease-out; /* Standard transitions */
+  --transition-cinematic: 500ms ease-out; /* Dramatic transitions */
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  
+  button, .btn {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    transition: var(--transition-fast);
+  }
+  
+  .accent-text {
+    font-family: 'Cinzel', serif;
+    font-weight: 400;
+  }
+}
+
+@layer components {
+  .card-cinema {
+    background-color: var(--color-surface);
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-fast);
+  }
+  
+  .card-cinema:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  }
+  
+  .btn-primary {
+    background-color: var(--color-accent);
+    color: var(--color-text-primary);
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    transition: var(--transition-fast);
+  }
+  
+  .btn-primary:hover {
+    background-color: #e55a2b;
+    transform: translateY(-1px);
+  }
+  
+  .btn-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-text-primary);
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--color-border-subtle);
+    transition: var(--transition-fast);
+  }
+  
+  .btn-secondary:hover {
+    background-color: #3a3a3a;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  
+  .input-cinema {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-primary);
+    padding: 0.75rem 1rem;
+    border-radius: 0.375rem;
+    transition: var(--transition-fast);
+  }
+  
+  .input-cinema:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.2);
+  }
+  
+  .input-cinema::placeholder {
+    color: var(--color-text-secondary);
+  }
+  
+  .parallax-hero {
+    transition: var(--transition-cinematic);
+    will-change: transform;
+  }
+  
+  .reveal-animation {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+  }
+  
+  .reveal-animation.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .emotion-matcher {
+    transition: var(--transition-cinematic);
+    transform-origin: center;
+  }
+  
+  .emotion-matcher.active {
+    transform: scale(1.05);
+    box-shadow: 0 12px 40px rgba(255, 107, 53, 0.3);
+  }
+}
+
+@layer utilities {
+  .text-cinema-primary {
+    color: var(--color-text-primary);
+  }
+  
+  .text-cinema-secondary {
+    color: var(--color-text-secondary);
+  }
+  
+  .bg-cinema-dark {
+    background-color: var(--color-background);
+  }
+  
+  .bg-cinema-surface {
+    background-color: var(--color-surface);
+  }
+  
+  .bg-cinema-primary {
+    background-color: var(--color-primary);
+  }
+  
+  .bg-cinema-accent {
+    background-color: var(--color-accent);
+  }
+  
+  .border-cinema-subtle {
+    border-color: var(--color-border-subtle);
+  }
+  
+  .shadow-cinema-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .shadow-cinema-subtle {
+    box-shadow: var(--shadow-subtle);
+  }
+  
+  .transition-cinema {
+    transition: var(--transition-fast);
+  }
+  
+  .transition-cinematic {
+    transition: var(--transition-cinematic);
+  }
+}

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Movieverse - Discover Tollywood Cinema</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <meta name="description" content="Ultimate Movieverse - Your gateway to Tollywood cinema discovery with emotion-based recommendations and cultural storytelling">
+  
+  <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fultimatem8285back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.9"></script>
+  <script type="module" src="https://static.rocket.new/rocket-shot.js?v=0.0.1"></script>
+  </head>
+<body class="bg-cinema-dark text-cinema-primary">
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-cinema-dark/90 backdrop-blur-cinema border-b border-cinema-subtle">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="homepage.html" class="flex items-center space-x-2">
+                        <svg class="w-8 h-8 text-cinema-accent" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/>
+                        </svg>
+                        <span class="font-cinzel text-xl font-bold">Ultimate Movieverse</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="homepage.html" class="text-cinema-accent px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="movie_search.html" class="text-cinema-secondary hover:text-cinema-primary px-3 py-2 rounded-md text-sm font-medium transition-cinema">Search</a>
+                        <a href="climax_explorer.html" class="text-cinema-secondary hover:text-cinema-primary px-3 py-2 rounded-md text-sm font-medium transition-cinema">Climax Explorer</a>
+                        <a href="recommendation_demo.html" class="text-cinema-secondary hover:text-cinema-primary px-3 py-2 rounded-md text-sm font-medium transition-cinema">Demo</a>
+                        <a href="featured_movie.html" class="text-cinema-secondary hover:text-cinema-primary px-3 py-2 rounded-md text-sm font-medium transition-cinema">Featured</a>
+                        <a href="about.html" class="text-cinema-secondary hover:text-cinema-primary px-3 py-2 rounded-md text-sm font-medium transition-cinema">About</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button type="button" class="text-cinema-secondary hover:text-cinema-primary p-2" onclick="toggleMobileMenu()">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cinema-surface border-t border-cinema-subtle">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="homepage.html" class="text-cinema-accent block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="movie_search.html" class="text-cinema-secondary hover:text-cinema-primary block px-3 py-2 rounded-md text-base font-medium transition-cinema">Search</a>
+                <a href="climax_explorer.html" class="text-cinema-secondary hover:text-cinema-primary block px-3 py-2 rounded-md text-base font-medium transition-cinema">Climax Explorer</a>
+                <a href="recommendation_demo.html" class="text-cinema-secondary hover:text-cinema-primary block px-3 py-2 rounded-md text-base font-medium transition-cinema">Demo</a>
+                <a href="featured_movie.html" class="text-cinema-secondary hover:text-cinema-primary block px-3 py-2 rounded-md text-base font-medium transition-cinema">Featured</a>
+                <a href="about.html" class="text-cinema-secondary hover:text-cinema-primary block px-3 py-2 rounded-md text-base font-medium transition-cinema">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Cinematic Banner -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1656954159335-2fbb259e8c3c" 
+                 alt="Cinematic movie theater with dramatic lighting and red seats" 
+                 class="w-full h-full object-cover"
+                 onerror="this.src='https://images.pexels.com/photos/7991579/pexels-photo-7991579.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;">
+            <div class="absolute inset-0 bg-gradient-to-r from-cinema-dark via-cinema-dark/80 to-transparent"></div>
+        </div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="text-center lg:text-left">
+                    <h1 class="font-playfair text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                        Discover the Heart of 
+                        <span class="text-cinema-accent">Tollywood</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-cinema-secondary mb-8 font-light">
+                        Recommending the right show, one binge at a time
+                    </p>
+                    <p class="text-lg text-cinema-secondary mb-10 max-w-2xl">
+                        Experience emotion-driven movie discovery that connects you with Telugu cinema's rich storytelling tradition through advanced AI recommendations.
+                    </p>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="climax_explorer.html" class="btn-primary inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-lg transition-cinema hover:scale-105">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                            Explore by Emotion
+                        </a>
+                        <a href="recommendation_demo.html" class="btn-secondary inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-lg transition-cinema hover:scale-105">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                            Try AI Demo
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Right Content - Featured Movie Poster -->
+                <div class="flex justify-center lg:justify-end">
+                    <div class="relative group">
+                        <div class="absolute -inset-4 bg-gradient-accent rounded-lg blur opacity-30 group-hover:opacity-50 transition-cinematic"></div>
+                        <div class="relative bg-cinema-surface rounded-lg p-6 shadow-cinema-card">
+                            <img src="https://images.unsplash.com/photo-1548912815-0cfee85914bd" 
+                                 alt="Arjun Reddy movie poster featuring intense dramatic cinematography" 
+                                 class="w-80 h-96 object-cover rounded-lg shadow-cinema-subtle"
+                                 onerror="this.src='https://images.pexels.com/photos/7991579/pexels-photo-7991579.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;">
+                            <div class="mt-4 text-center">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Featured: Arjun Reddy</h3>
+                                <p class="text-cinema-secondary text-sm">Intense Drama • 2017</p>
+                                <a href="featured_movie.html" class="inline-block mt-3 text-cinema-accent hover:text-cinema-accent-hover transition-cinema">
+                                    Learn More →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emotional Mood Selectors -->
+    <section class="py-20 bg-cinema-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold mb-4">
+                    How Are You Feeling Today?
+                </h2>
+                <p class="text-xl text-cinema-secondary max-w-3xl mx-auto">
+                    Let your emotions guide you to the perfect Tollywood experience. Our AI understands the emotional depth of Telugu cinema.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Happy Mood -->
+                <div class="emotion-matcher card-cinema p-8 text-center cursor-pointer group" onclick="window.location.href='climax_explorer.html'">
+                    <div class="text-6xl mb-4 group-hover:scale-110 transition-cinematic">😊</div>
+                    <h3 class="font-playfair text-2xl font-semibold mb-3">Happy & Uplifting</h3>
+                    <p class="text-cinema-secondary mb-4">Feel-good stories, romantic comedies, and heartwarming family dramas</p>
+                    <div class="flex flex-wrap gap-2 justify-center">
+                        <span class="px-3 py-1 bg-cinema-accent/20 text-cinema-accent rounded-full text-sm">Romance</span>
+                        <span class="px-3 py-1 bg-cinema-accent/20 text-cinema-accent rounded-full text-sm">Comedy</span>
+                        <span class="px-3 py-1 bg-cinema-accent/20 text-cinema-accent rounded-full text-sm">Family</span>
+                    </div>
+                </div>
+                
+                <!-- Intense Mood -->
+                <div class="emotion-matcher card-cinema p-8 text-center cursor-pointer group" onclick="window.location.href='climax_explorer.html'">
+                    <div class="text-6xl mb-4 group-hover:scale-110 transition-cinematic">🔥</div>
+                    <h3 class="font-playfair text-2xl font-semibold mb-3">Intense & Thrilling</h3>
+                    <p class="text-cinema-secondary mb-4">Action-packed adventures, psychological thrillers, and edge-of-seat dramas</p>
+                    <div class="flex flex-wrap gap-2 justify-center">
+                        <span class="px-3 py-1 bg-cinema-accent/20 text-cinema-accent rounded-full text-sm">Action</span>
+                        <span class="px-3 py-1 bg-cinema-accent/20 text-cinema-accent rounded-full text-sm">Thriller</span>
+                        <span class="px-3 py-1 bg-cinema-accent/20 text-cinema-accent rounded-full text-sm">Crime</span>
+                    </div>
+                </div>
+                
+                <!-- Emotional Mood -->
+                <div class="emotion-matcher card-cinema p-8 text-center cursor-pointer group" onclick="window.location.href='climax_explorer.html'">
+                    <div class="text-6xl mb-4 group-hover:scale-110 transition-cinematic">😢</div>
+                    <h3 class="font-playfair text-2xl font-semibold mb-3">Deep & Emotional</h3>
+                    <p class="text-cinema-secondary mb-4">Thought-provoking narratives, tragic love stories, and soul-stirring dramas</p>
+                    <div class="flex flex-wrap gap-2 justify-center">
+                        <span class="px-3 py-1 bg-cinema-accent/20 text-cinema-accent rounded-full text-sm">Drama</span>
+                        <span class="px-3 py-1 bg-cinema-accent/20 text-cinema-accent rounded-full text-sm">Tragedy</span>
+                        <span class="px-3 py-1 bg-cinema-accent/20 text-cinema-accent rounded-full text-sm">Art</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personalized Recommendation Widgets -->
+    <section class="py-20 bg-cinema-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold mb-4">
+                    Personalized for You
+                </h2>
+                <p class="text-xl text-cinema-secondary max-w-3xl mx-auto">
+                    Discover movies tailored to your taste through our advanced recommendation engine
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Recommendation Preview -->
+                <div class="space-y-6">
+                    <div class="card-cinema p-6">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 bg-cinema-accent rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-playfair text-xl font-semibold">AI-Powered Matching</h3>
+                                <p class="text-cinema-secondary">Based on your viewing history and preferences</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="text-center">
+                                <img src="https://images.unsplash.com/photo-1548912815-0cfee85914bd" 
+                                     alt="Telugu romantic drama movie poster" 
+                                     class="w-full h-24 object-cover rounded-md mb-2"
+                                     onerror="this.src='https://images.pexels.com/photos/7991579/pexels-photo-7991579.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=1'; this.onerror=null;">
+                                <p class="text-sm text-cinema-secondary">96% Match</p>
+                            </div>
+                            <div class="text-center">
+                                <img src="https://images.unsplash.com/photo-1684324413560-875e8590f4fe" 
+                                     alt="Telugu action thriller movie poster" 
+                                     class="w-full h-24 object-cover rounded-md mb-2"
+                                     onerror="this.src='https://images.pixabay.com/photo/2019/04/24/11/27/flowers-4151900_1280.jpg'; this.onerror=null;">
+                                <p class="text-sm text-cinema-secondary">94% Match</p>
+                            </div>
+                            <div class="text-center">
+                                <img src="https://images.unsplash.com/photo-1548912815-0cfee85914bd" 
+                                     alt="Telugu family drama movie poster" 
+                                     class="w-full h-24 object-cover rounded-md mb-2"
+                                     onerror="this.src='https://images.pexels.com/photos/7991579/pexels-photo-7991579.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=1'; this.onerror=null;">
+                                <p class="text-sm text-cinema-secondary">92% Match</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="recommendation_demo.html" class="btn-primary w-full text-center py-4 rounded-lg font-semibold transition-cinema hover:scale-105">
+                        Try Personalized Recommendations
+                    </a>
+                </div>
+                
+                <!-- Features List -->
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-cinema-accent/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-4 h-4 text-cinema-accent" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Emotion-Based Discovery</h4>
+                            <p class="text-cinema-secondary">Find movies that match your current mood and emotional state</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-cinema-accent/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-4 h-4 text-cinema-accent" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Cultural Context</h4>
+                            <p class="text-cinema-secondary">Understand the cultural significance and storytelling traditions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-4">
+                        <div class="w-8 h-8 bg-cinema-accent/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-4 h-4 text-cinema-accent" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-1">Climax Explorer</h4>
+                            <p class="text-cinema-secondary">Discover movies based on the type of ending you're in the mood for</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Searches -->
+    <section class="py-20 bg-cinema-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-3xl md:text-4xl font-bold mb-4">
+                    Trending in Tollywood
+                </h2>
+                <p class="text-xl text-cinema-secondary">
+                    What the community is discovering right now
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Trending Item 1 -->
+                <div class="card-cinema p-6 text-center group cursor-pointer" onclick="window.location.href='movie_search.html'">
+                    <div class="w-16 h-16 bg-cinema-accent/20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-cinema-accent/30 transition-cinema">
+                        <svg class="w-8 h-8 text-cinema-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-lg font-semibold mb-2">Romantic Dramas</h3>
+                    <p class="text-cinema-secondary text-sm mb-3">+24% searches this week</p>
+                    <div class="text-xs text-cinema-accent">Explore →</div>
+                </div>
+                
+                <!-- Trending Item 2 -->
+                <div class="card-cinema p-6 text-center group cursor-pointer" onclick="window.location.href='movie_search.html'">
+                    <div class="w-16 h-16 bg-cinema-accent/20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-cinema-accent/30 transition-cinema">
+                        <svg class="w-8 h-8 text-cinema-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-lg font-semibold mb-2">Action Thrillers</h3>
+                    <p class="text-cinema-secondary text-sm mb-3">+18% searches this week</p>
+                    <div class="text-xs text-cinema-accent">Explore →</div>
+                </div>
+                
+                <!-- Trending Item 3 -->
+                <div class="card-cinema p-6 text-center group cursor-pointer" onclick="window.location.href='movie_search.html'">
+                    <div class="w-16 h-16 bg-cinema-accent/20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-cinema-accent/30 transition-cinema">
+                        <svg class="w-8 h-8 text-cinema-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-lg font-semibold mb-2">Family Sagas</h3>
+                    <p class="text-cinema-secondary text-sm mb-3">+15% searches this week</p>
+                    <div class="text-xs text-cinema-accent">Explore →</div>
+                </div>
+                
+                <!-- Trending Item 4 -->
+                <div class="card-cinema p-6 text-center group cursor-pointer" onclick="window.location.href='climax_explorer.html'">
+                    <div class="w-16 h-16 bg-cinema-accent/20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-cinema-accent/30 transition-cinema">
+                        <svg class="w-8 h-8 text-cinema-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-lg font-semibold mb-2">Twist Endings</h3>
+                    <p class="text-cinema-secondary text-sm mb-3">+32% searches this week</p>
+                    <div class="text-xs text-cinema-accent">Explore →</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Access Features -->
+    <section class="py-20 bg-cinema-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Quick Search -->
+                <div class="card-cinema p-8 text-center group cursor-pointer" onclick="window.location.href='movie_search.html'">
+                    <div class="w-20 h-20 bg-cinema-accent/20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-cinema-accent/30 transition-cinema">
+                        <svg class="w-10 h-10 text-cinema-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-2xl font-semibold mb-4">Advanced Search</h3>
+                    <p class="text-cinema-secondary mb-6">Find exactly what you're looking for with our intelligent search filters</p>
+                    <div class="text-cinema-accent font-medium group-hover:text-cinema-accent-hover transition-cinema">
+                        Start Searching →
+                    </div>
+                </div>
+                
+                <!-- AI Demo -->
+                <div class="card-cinema p-8 text-center group cursor-pointer" onclick="window.location.href='recommendation_demo.html'">
+                    <div class="w-20 h-20 bg-cinema-accent/20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-cinema-accent/30 transition-cinema">
+                        <svg class="w-10 h-10 text-cinema-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-2xl font-semibold mb-4">AI Recommendations</h3>
+                    <p class="text-cinema-secondary mb-6">Experience our machine learning model that understands your taste</p>
+                    <div class="text-cinema-accent font-medium group-hover:text-cinema-accent-hover transition-cinema">
+                        Try Demo →
+                    </div>
+                </div>
+                
+                <!-- Featured Content -->
+                <div class="card-cinema p-8 text-center group cursor-pointer" onclick="window.location.href='featured_movie.html'">
+                    <div class="w-20 h-20 bg-cinema-accent/20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-cinema-accent/30 transition-cinema">
+                        <svg class="w-10 h-10 text-cinema-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-2xl font-semibold mb-4">Featured Movies</h3>
+                    <p class="text-cinema-secondary mb-6">Discover curated selections with deep cultural context and analysis</p>
+                    <div class="text-cinema-accent font-medium group-hover:text-cinema-accent-hover transition-cinema">
+                        View Featured →
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-cinema-primary border-t border-cinema-subtle py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <svg class="w-8 h-8 text-cinema-accent" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/>
+                        </svg>
+                        <span class="font-cinzel text-xl font-bold">Ultimate Movieverse</span>
+                    </div>
+                    <p class="text-cinema-secondary mb-4 max-w-md">
+                        Your gateway to Tollywood cinema discovery through emotion-based recommendations and cultural storytelling.
+                    </p>
+                    <p class="text-sm text-cinema-secondary">
+                        © 2025 Ultimate Movieverse. All Rights Reserved.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Explore</h4>
+                    <ul class="space-y-2">
+                        <li><a href="movie_search.html" class="text-cinema-secondary hover:text-cinema-primary transition-cinema">Movie Search</a></li>
+                        <li><a href="climax_explorer.html" class="text-cinema-secondary hover:text-cinema-primary transition-cinema">Climax Explorer</a></li>
+                        <li><a href="recommendation_demo.html" class="text-cinema-secondary hover:text-cinema-primary transition-cinema">AI Demo</a></li>
+                        <li><a href="featured_movie.html" class="text-cinema-secondary hover:text-cinema-primary transition-cinema">Featured Movies</a></li>
+                    </ul>
+                </div>
+                
+                <!-- About -->
+                <div>
+                    <h4 class="font-semibold mb-4">About</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-cinema-secondary hover:text-cinema-primary transition-cinema">Our Story</a></li>
+                        <li><a href="about.html" class="text-cinema-secondary hover:text-cinema-primary transition-cinema">Technology</a></li>
+                        <li><a href="about.html" class="text-cinema-secondary hover:text-cinema-primary transition-cinema">Team</a></li>
+                        <li><a href="javascript:void(0)" class="text-cinema-secondary hover:text-cinema-primary transition-cinema">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Reveal animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with reveal-animation class
+        document.querySelectorAll('.reveal-animation').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add hover effects to emotion matchers
+        document.querySelectorAll('.emotion-matcher').forEach(matcher => {
+            matcher.addEventListener('mouseenter', function() {
+                this.classList.add('active');
+            });
+            
+            matcher.addEventListener('mouseleave', function() {
+                this.classList.remove('active');
+            });
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.parallax-hero');
+            
+            parallaxElements.forEach(element => {
+                const speed = 0.5;
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
